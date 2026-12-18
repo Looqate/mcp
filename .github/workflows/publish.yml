@@ -1,0 +1,60 @@
+name: Publish
+
+# A release publishes server.json to the official MCP registry. The release's tag
+# must be server.json's version (v1.0.1 for 1.0.1); one already published is skipped.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: registry
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      # Same checks as every day: server.json must match the live server first
+      - run: npm test
+
+      - name: Check the tag matches server.json
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(jq -r .version server.json)
+          name=$(jq -r .name server.json)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG isn't v$version, server.json's version"
+            exit 1
+          fi
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/${name/\//%2F}/versions/$version")
+          if [ "$status" = 200 ]; then
+            echo "::notice::$name $version is already on the registry; nothing to publish"
+            echo "published=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install mcp-publisher
+        if: steps.version.outputs.published != 'yes'
+        run: |
+          curl -sSL -o mcp-publisher.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.36/mcp-publisher_linux_amd64.tar.gz
+          echo "3d76bc8282264915d92b5a6ca4b9936f30ab4198224934252e1ca7938b10cde4  mcp-publisher.tgz" | sha256sum -c -
+          tar xzf mcp-publisher.tgz mcp-publisher
+
+      - name: Publish
+        if: steps.version.outputs.published != 'yes'
+        env:
+          KEY: ${{ secrets.MCP_REGISTRY_KEY }}
+        run: |
+          ./mcp-publisher login dns --domain looqate.app --private-key "$KEY"
+          ./mcp-publisher publish

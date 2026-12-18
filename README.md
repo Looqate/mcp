@@ -90,7 +90,7 @@ The server runs on looqate.app and its code isn't in this repo. This repo has th
 
 [`server.json`](server.json) is the listing on the official MCP registry. Other MCP directories copy from it. The daily check fails if it stops matching the live server's card (name, title, version and address).
 
-To change it, raise `version` here to match the server on looqate.app (a published version can't change), and publish it with [mcp-publisher](https://github.com/modelcontextprotocol/registry).
+To change it, raise `version` here to match the server on looqate.app (a published version can't change), then make a release tagged with that version, such as `v1.0.2`. The release publishes it to the registry.
 
 ## Problems
 
