@@ -65,7 +65,8 @@ jobs:
           tar xzf mcp-publisher.tgz mcp-publisher
       - name: Publish
         env:
-          KEY: ${{ secrets.MCP_REGISTRY_KEY }}
+          # Read by mcp-publisher itself, so the key isn't on its command line
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_KEY }}
         run: |
-          ./mcp-publisher login dns --domain looqate.app --private-key "$KEY"
+          ./mcp-publisher login dns --domain looqate.app
           ./mcp-publisher publish
