@@ -1,0 +1,9 @@
+{
+  "name": "looqate-mcp-checks",
+  "private": true,
+  "description": "Checks that Looqate's public MCP server at https://looqate.app/mcp answers as documented",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "@modelcontextprotocol/sdk": "^1.32.2" }
+}
