@@ -1,6 +1,6 @@
 # Looqate MCP server
 
-[![Live](https://github.com/looqate/mcp/actions/workflows/check.yml/badge.svg)](https://github.com/looqate/mcp/actions/workflows/check.yml) [![mcptry](https://mcptry.com/badge/app.looqate/looqate)](https://mcptry.com/servers/app.looqate/looqate)
+[![Live](https://github.com/looqate/mcp/actions/workflows/check.yml/badge.svg)](https://github.com/looqate/mcp/actions/workflows/check.yml) [![mcptry](https://mcptry.com/badge/app.looqate/looqate)](https://mcptry.com/servers/app.looqate/looqate) [![Looqate MCP connector on Glama](https://glama.ai/mcp/connectors/app.looqate/looqate/badges/score.svg)](https://glama.ai/mcp/connectors/app.looqate/looqate)
 
 Find accessible and Changing Places toilets in the UK and Ireland from Claude, ChatGPT, VS Code, Cursor or any other AI assistant that supports MCP. It's [Looqate](https://looqate.app)'s own hosted server: read-only, free, with no account or sign-in.
 
