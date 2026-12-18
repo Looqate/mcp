@@ -2,6 +2,8 @@ name: Publish
 
 # A release publishes server.json to the official MCP registry. The release's tag
 # must be server.json's version (v1.0.1 for 1.0.1); one already published is skipped.
+# The key (MCP_REGISTRY_KEY) is only in the registry environment, which only v* tags
+# can use, and only the publish job runs with it: no npm packages there.
 on:
   release:
     types: [published]
@@ -12,21 +14,22 @@ permissions:
 concurrency: publish
 
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment: registry
+    outputs:
+      published: ${{ steps.version.outputs.published }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.release.tag_name }}
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       # Same checks as every day: server.json must match the live server first
       - run: npm test
-
       - name: Check the tag matches server.json
         id: version
         env:
@@ -44,15 +47,23 @@ jobs:
             echo "published=yes" >> "$GITHUB_OUTPUT"
           fi
 
+  publish:
+    needs: check
+    if: needs.check.outputs.published != 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: registry
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
       - name: Install mcp-publisher
-        if: steps.version.outputs.published != 'yes'
         run: |
           curl -sSL -o mcp-publisher.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.36/mcp-publisher_linux_amd64.tar.gz
           echo "3d76bc8282264915d92b5a6ca4b9936f30ab4198224934252e1ca7938b10cde4  mcp-publisher.tgz" | sha256sum -c -
           tar xzf mcp-publisher.tgz mcp-publisher
-
       - name: Publish
-        if: steps.version.outputs.published != 'yes'
         env:
           KEY: ${{ secrets.MCP_REGISTRY_KEY }}
         run: |
