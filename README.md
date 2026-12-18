@@ -86,6 +86,12 @@ Results are under the [Open Database License](https://opendatacommons.org/licens
 
 The server runs on looqate.app and its code isn't in this repo. This repo has the documentation and the [checks](test/live.test.js) that run against the live server every day, under the MIT licence.
 
+## Registry listing
+
+[`server.json`](server.json) is the listing on the official MCP registry. Other MCP directories copy from it. The daily check fails if it stops matching the live server's card (name, title, version and address).
+
+To change it, raise `version` here to match the server on looqate.app (a published version can't change), and publish it with [mcp-publisher](https://github.com/modelcontextprotocol/registry).
+
 ## Problems
 
 [Open an issue](https://github.com/looqate/mcp/issues), or use the contact details at [looqate.app](https://looqate.app).
