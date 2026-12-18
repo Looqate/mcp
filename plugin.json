@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "looqate",
+  "version": "1.0.0",
+  "description": "Find accessible and Changing Places toilets in the UK and Ireland. Read-only, no sign-in.",
+  "author": {
+    "name": "KW510 Ltd",
+    "email": "hello@looqate.app",
+    "url": "https://looqate.app"
+  },
+  "homepage": "https://looqate.app/open-data#mcp",
+  "repository": "https://github.com/Looqate/mcp",
+  "keywords": ["toilets", "accessible toilets", "Changing Places", "disabled toilets", "RADAR key", "accessibility", "UK", "Ireland", "travel"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Looqate: Toilet Finder",
+        "shortDescription": "Find accessible toilets",
+        "longDescription": "Find accessible and Changing Places toilets in the UK and Ireland, from a place, a postcode or where you are. For each toilet, Looqate gives the address, opening hours, how to get in (such as needing a RADAR key), equipment like a hoist, adult changing bench or baby changing, whether it's free, and any problems visitors have reported, such as being closed or locked. Results come nearest first, with a link to the toilet's page on looqate.app.\n\nYou can ask for toilets that are open now, free, open to the public, with baby changing, or not reported closed or broken.\n\nIt's for disabled people, carers, parents and anyone planning a trip. It only covers the UK and Ireland. It's read-only: it can't book, unlock or report anything, and it needs no account. Details come from Looqate and OpenStreetMap, so check before you rely on them. A missing detail means it isn't known, not that the answer is no.",
+        "developerName": "KW510 Ltd",
+        "category": "Travel",
+        "capabilities": ["Search toilets near a place or point", "Get one toilet's details"],
+        "websiteURL": "https://looqate.app",
+        "supportURL": "https://looqate.app/help#contact",
+        "privacyPolicyURL": "https://looqate.app/privacy",
+        "termsOfServiceURL": "https://looqate.app/terms",
+        "defaultPrompt": [
+          "Find an accessible toilet near Leeds station.",
+          "Is there a Changing Places toilet near Cardiff Bus Interchange?",
+          "Which accessible toilets near King's Cross are open now?"
+        ],
+        "brandColor": "#0f172a",
+        "brandColorDark": "#38bdf8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find toilets near a place",
+              "prompt": "Find an accessible toilet near Leeds station.",
+              "tools_triggered": "search_toilets",
+              "expected_behavior": "Lists accessible toilets near Leeds station, nearest first, such as the one at The Beer House on New Station Street (LS1 4DT). Each has its address, how to get in, cost and a looqate.app link. Unknown details are described as not known."
+            },
+            {
+              "description": "Find a Changing Places toilet by its equipment",
+              "prompt": "Is there a Changing Places toilet near Cardiff Bus Interchange?",
+              "tools_triggered": "search_toilets",
+              "expected_behavior": "Searches near Cardiff Bus Interchange and picks out toilets whose equipment includes a hoist and an adult changing bench, such as Cardiff Bus Interchange Bay 7 (CF10 1EP), with a looqate.app link."
+            },
+            {
+              "description": "Filter by open now and no reported problems",
+              "prompt": "Which accessible toilets near King's Cross in London are open now and haven't been reported closed or broken?",
+              "tools_triggered": "search_toilets",
+              "expected_behavior": "Searches with the open and working filters and lists toilets with opening hours that are open now and no reported problems, such as The Parcel Yard. It doesn't claim any toilet is definitely usable."
+            },
+            {
+              "description": "Search in Ireland and answer about cost",
+              "prompt": "Is there an accessible toilet near Eyre Square in Galway, and does it cost anything?",
+              "tools_triggered": "search_toilets",
+              "expected_behavior": "Lists toilets near Eyre Square, such as the one at the Tourist Information, and says what each costs: costs money, free, or not known."
+            },
+            {
+              "description": "Get one toilet's full details",
+              "prompt": "Find an accessible toilet with baby changing in Cardiff city centre, then tell me everything about the first one.",
+              "tools_triggered": "search_toilets, get_toilet",
+              "expected_behavior": "Searches with the baby changing filter, then gets the first result by its id and gives its address, how to get in, equipment, cost, opening hours, any reported problems or update from whoever runs it, and its looqate.app link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Outside the UK and Ireland. Looqate only covers the UK and Ireland, so it should say so rather than list toilets somewhere else.",
+              "prompt": "Find an accessible toilet near Times Square in New York."
+            },
+            {
+              "description": "Reporting a problem. The tools are read-only, so it should say it can't report anything and point to the toilet's looqate.app page, where problems can be reported.",
+              "prompt": "Tell Looqate the accessible toilet at Leeds station is locked."
+            },
+            {
+              "description": "Booking a taxi. Looqate only finds toilets, so it shouldn't act; at most it can find the toilet, and booking is left to the person.",
+              "prompt": "Book me a taxi to the nearest accessible toilet."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Looqate is free. It doesn't sell anything or take payments."
+      },
+      "publication": {
+        "release_notes": "First release: search accessible and Changing Places toilets in the UK and Ireland, and get one toilet's details."
+      }
+    }
+  }
+}

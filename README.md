@@ -84,7 +84,7 @@ The assistant sends Looqate only what it searches for: the place or spot, and an
 
 Results are under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), like Looqate's [open data download](https://looqate.app/open-data): credit "Looqate, including data © OpenStreetMap contributors" if you publish them.
 
-The server runs on looqate.app and its code isn't in this repo. This repo has the documentation and the [checks](test/live.test.js) that run against the live server every day, under the MIT licence.
+The server runs on looqate.app and its code isn't in this repo. This repo has the documentation and the [checks](test/live.test.js) that run against the live server every day, under the MIT licence. The Looqate name and the logo in `assets/` aren't covered by it.
 
 ## Problems
 
