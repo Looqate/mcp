@@ -12,7 +12,7 @@ It's listed on the [official MCP registry](https://registry.modelcontextprotocol
 
 ## Add it
 
-**Claude** (claude.ai and the desktop app): Settings → Connectors → Add custom connector, and paste the address.
+**Claude** (claude.ai and the desktop app): [add it from Claude's directory](https://claude.ai/plugins/id/plugin_01McDbjALoK5XaXretmSaP7p).
 
 **Claude Code:**
 
