@@ -1,4 +1,4 @@
-name: Check the live server
+name: Live
 
 on:
   push:
